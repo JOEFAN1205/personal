@@ -1,0 +1,101 @@
+[
+  {
+    "name": "Cursor",
+    "url": "https://www.cursor.com",
+    "category": "Dev Tools",
+    "tags": [
+      "ai",
+      "coding"
+    ],
+    "note": "AI editor for building and refactoring fast.",
+    "addedAt": "2026-01-01"
+  },
+  {
+    "name": "Vercel",
+    "url": "https://vercel.com",
+    "category": "Hosting",
+    "tags": [
+      "deploy",
+      "nextjs"
+    ],
+    "note": "Deploy Next.js with zero-config and great DX.",
+    "addedAt": "2025-12-31"
+  },
+  {
+    "name": "GitHub",
+    "url": "https://github.com",
+    "category": "Dev Tools",
+    "tags": [
+      "git",
+      "collaboration"
+    ],
+    "note": "Code hosting + issues + pull requests.",
+    "addedAt": "2025-12-30"
+  },
+  {
+    "name": "Obsidian",
+    "url": "https://obsidian.md",
+    "category": "Writing & Notes",
+    "tags": [
+      "notes",
+      "markdown"
+    ],
+    "note": "Local-first markdown notes with backlinks.",
+    "addedAt": "2025-12-29"
+  },
+  {
+    "name": "Zotero",
+    "url": "https://www.zotero.org",
+    "category": "Research",
+    "tags": [
+      "papers",
+      "citations"
+    ],
+    "note": "Reference manager that keeps research organized.",
+    "addedAt": "2025-12-28"
+  },
+  {
+    "name": "Overleaf",
+    "url": "https://www.overleaf.com",
+    "category": "Research",
+    "tags": [
+      "latex",
+      "writing"
+    ],
+    "note": "Online LaTeX editor for reports and papers.",
+    "addedAt": "2025-12-27"
+  },
+  {
+    "name": "Figma",
+    "url": "https://www.figma.com",
+    "category": "Design",
+    "tags": [
+      "ui",
+      "prototyping"
+    ],
+    "note": "Design and prototype quickly, share with links.",
+    "addedAt": "2025-12-26"
+  },
+  {
+    "name": "Excalidraw",
+    "url": "https://excalidraw.com",
+    "category": "Design",
+    "tags": [
+      "diagrams",
+      "sketch"
+    ],
+    "note": "Fast hand-drawn style diagrams in the browser.",
+    "addedAt": "2025-12-25"
+  },
+  {
+    "name": "Notion",
+    "url": "https://www.notion.so",
+    "category": "Writing & Notes",
+    "tags": [
+      "notes",
+      "database"
+    ],
+    "note": "Docs + databases for lightweight project planning.",
+    "addedAt": "2025-12-24"
+  }
+]
