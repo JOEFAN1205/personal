@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>能指与所指的裂隙</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400&display=swap');
+
+  :root {
+    --void: #0b0b0e;
+    --deep: #111118;
+    --surface: #18181f;
+    --edge: #252530;
+    --mute: #44445a;
+    --dim: #6a6a85;
+    --mid: #9090ab;
+    --text: #c8c8d8;
+    --bright: #e8e8f0;
+    --white: #f4f4f8;
+    --signifier: #d4a853;
+    --signified: #5b8fd4;
+    --rift: #d45b6e;
+    --interpretant: #6ed4a8;
+    --col-main: 620px;
+    --col-margin: 200px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--text);
+    font-family: 'Noto Serif SC', serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.9;
+    font-size: 16px;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(212, 168, 83, 0.25);
+    color: var(--white);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '? . ! ... & / \u221E \u2234 ( ) [ ] { } < > ~ # @ * % ^ + = \u00D7 \u00F7 \u2200 \u2203 \u2205 \u2208 \u2282 \u222A \u2229 \u2261 \u2248 \u221A \u03B1 \u03B2 \u03B3 \u03B4 \u03B5 \u03B6 \u03B7 \u03B8 \u03BB \u03BC \u03C0 \u03C3 \u03C6 \u03C8 \u03C9 \u00A7 \u00B6 \u2020 \u2021 \u00A9 \u00AE \u2122 \u2190 \u2192 \u2191 \u2193 \u2194 \u21D2 \u21D4 \u2022 \u25CB \u25CF \u25A0 \u25A1 \u25B2 \u25B3 \u2605 \u2606 \u266A \u266B \u2660 \u2663 \u2665 \u2666';
+    position: absolute;
+    inset: 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 1.1rem;
+    line-height: 2.2;
+    color: rgba(100, 100, 130, 0.08);
+    word-spacing: 1.5em;
+    letter-spacing: 0.5em;
+    word-break: break-all;
+    overflow: hidden;
+    padding: 40px;
+    z-index: 0;
+    animation: symbolDrift 40s linear infinite;
+  }
+
+  @keyframes symbolDrift {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-60px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px;
+  }
+
+  .hero-rift {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 48px;
+  }
+
+  .hero-rift .signifier-side,
+  .hero-rift .signified-side {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 200;
+    letter-spacing: 0.15em;
+  }
+  .hero-rift .signifier-side { color: var(--signifier); }
+  .hero-rift .signified-side { color: var(--signified); }
+
+  .hero-rift .rift-gap {
+    width: clamp(30px, 6vw, 80px);
+    height: 2px;
+    position: relative;
+    margin: 0 16px;
+  }
+  .hero-rift .rift-gap::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--signifier), transparent 40%, transparent 60%, var(--signified));
+  }
+  .hero-rift .rift-gap::after {
+    content: '\u00D7';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--rift);
+    font-size: 1.2rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--white);
+    margin-bottom: 20px;
+    line-height: 1.4;
+  }
+
+  .hero .subtitle {
+    font-size: clamp(0.85rem, 2vw, 1.05rem);
+    font-weight: 300;
+    color: var(--dim);
+    letter-spacing: 0.08em;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 40px;
+  }
+
+  .hero .en-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--mute);
+    letter-spacing: 0.02em;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--mute);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    animation: breathe 3s ease-in-out infinite;
+  }
+  .scroll-hint .line {
+    width: 1px;
+    height: 32px;
+    background: linear-gradient(to bottom, var(--mute), transparent);
+  }
+
+  @keyframes breathe {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
+
+  /* ===== ABSTRACT BAND ===== */
+  .abstract-band {
+    background: var(--deep);
+    border-top: 1px solid var(--edge);
+    border-bottom: 1px solid var(--edge);
+    padding: 64px 40px;
+  }
+  .abstract-inner {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .abstract-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    color: var(--mute);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+  }
+  .abstract-text {
+    font-size: 0.95rem;
+    line-height: 2.1;
+    color: var(--mid);
+    font-weight: 300;
+    text-align: justify;
+  }
+  .keywords {
+    margin-top: 24px;
+    font-size: 0.85rem;
+    color: var(--dim);
+  }
+  .keywords strong {
+    color: var(--mid);
+    font-weight: 600;
+  }
+  .kw-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    margin: 3px 4px;
+    border: 1px solid var(--edge);
+    border-radius: 3px;
+    font-size: 0.78rem;
+    color: var(--dim);
+    font-family: 'DM Mono', monospace;
+    transition: all 0.3s ease;
+  }
+  .kw-tag:hover {
+    border-color: var(--signifier);
+    color: var(--signifier);
+  }
+
+  /* ===== MAIN LAYOUT ===== */
+  .main-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    display: grid;
+    grid-template-columns: 1fr var(--col-margin);
+    gap: 48px;
+  }
+
+  @media (max-width: 860px) {
+    .main-wrap {
+      grid-template-columns: 1fr;
+      padding: 48px 24px;
+    }
+    .margin-col { display: none; }
+  }
+
+  .body-col { min-width: 0; }
+
+  /* Margin column - annotations float alongside */
+  .margin-col {
+    position: relative;
+  }
+  .margin-note {
+    font-size: 0.72rem;
+    line-height: 1.7;
+    color: var(--mute);
+    font-family: 'DM Mono', monospace;
+    border-left: 1px solid var(--edge);
+    padding-left: 16px;
+    margin-bottom: 40px;
+    transition: color 0.3s;
+  }
+  .margin-note:hover { color: var(--mid); }
+  .margin-note .mn-symbol {
+    display: block;
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+    opacity: 0.3;
+  }
+
+  /* ===== SECTIONS ===== */
+  .section {
+    margin-bottom: 64px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--mute);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-num::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--edge);
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.08em;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--bright);
+    letter-spacing: 0.05em;
+    margin: 40px 0 16px;
+    padding-left: 16px;
+    border-left: 2px solid var(--signifier);
+  }
+
+  .body-col p {
+    font-size: 0.98rem;
+    line-height: 2;
+    color: var(--text);
+    font-weight: 300;
+    text-align: justify;
+    margin-bottom: 16px;
+    text-indent: 2em;
+  }
+  .body-col p.no-indent { text-indent: 0; }
+
+  .body-col p .term {
+    color: var(--signifier);
+    font-weight: 400;
+  }
+  .body-col p .term-b {
+    color: var(--signified);
+    font-weight: 400;
+  }
+  .body-col p .term-r {
+    color: var(--rift);
+    font-weight: 400;
+  }
+  .body-col p .term-g {
+    color: var(--interpretant);
+    font-weight: 400;
+  }
+
+  sup {
+    color: var(--signifier);
+    font-size: 0.7em;
+    font-family: 'DM Mono', monospace;
+    cursor: default;
+  }
+
+  /* Blockquote */
+  .pullquote {
+    margin: 32px 0;
+    padding: 24px 28px;
+    background: var(--deep);
+    border-left: 2px solid var(--rift);
+    border-radius: 0 4px 4px 0;
+    font-style: italic;
+    color: var(--mid);
+    font-size: 0.92rem;
+    line-height: 2;
+    text-indent: 0;
+  }
+
+  /* ===== TABLE ===== */
+  .table-wrap {
+    margin: 32px 0;
+    overflow-x: auto;
+  }
+  .table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .table-wrap th {
+    background: var(--surface);
+    color: var(--bright);
+    font-weight: 600;
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--edge);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+  }
+  .table-wrap td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--edge);
+    color: var(--text);
+    font-weight: 300;
+    vertical-align: top;
+  }
+  .table-wrap tr:hover td {
+    background: rgba(212, 168, 83, 0.03);
+  }
+  .table-caption {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--dim);
+    margin-top: 10px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.1em;
+  }
+
+  /* ===== RIFT DIVIDER ===== */
+  .rift-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 56px 0;
+    gap: 12px;
+  }
+  .rift-divider .rd-line {
+    flex: 1;
+    height: 1px;
+  }
+  .rift-divider .rd-line.left {
+    background: linear-gradient(90deg, transparent, var(--signifier));
+  }
+  .rift-divider .rd-line.right {
+    background: linear-gradient(90deg, var(--signified), transparent);
+  }
+  .rift-divider .rd-symbol {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--rift);
+    letter-spacing: 0.3em;
+    animation: riftPulse 4s ease-in-out infinite;
+  }
+
+  @keyframes riftPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* ===== NOTES & REFS ===== */
+  .notes-section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+  .notes-section h2 {
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    color: var(--mid);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--edge);
+  }
+  .note-entry {
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: var(--dim);
+    font-weight: 300;
+    margin-bottom: 8px;
+    padding-left: 24px;
+    text-indent: -24px;
+    font-family: 'DM Mono', 'Noto Serif SC', monospace;
+  }
+  .ref-entry {
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: var(--dim);
+    font-weight: 300;
+    margin-bottom: 6px;
+    padding-left: 32px;
+    text-indent: -32px;
+  }
+
+  /* ===== COLOPHON ===== */
+  .colophon {
+    text-align: center;
+    padding: 64px 40px;
+    border-top: 1px solid var(--edge);
+  }
+  .colophon .end-symbol {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, var(--signifier), var(--rift), var(--signified));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .colophon .end-text {
+    font-size: 0.7rem;
+    color: var(--mute);
+    letter-spacing: 0.4em;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ===== FLOATING SYMBOLS (decorative) ===== */
+  .float-symbol {
+    position: fixed;
+    font-family: 'DM Mono', monospace;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.03;
+    font-size: 8rem;
+    font-weight: 300;
+    color: var(--white);
+  }
+  .float-symbol.fs1 { top: 20%; right: 5%; transform: rotate(15deg); }
+  .float-symbol.fs2 { top: 55%; left: 3%; transform: rotate(-20deg); }
+  .float-symbol.fs3 { top: 80%; right: 8%; transform: rotate(8deg); }
+</style>
+</head>
+<body>
+
+<div class="float-symbol fs1">?</div>
+<div class="float-symbol fs2">.</div>
+<div class="float-symbol fs3">&amp;</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-rift">
+      <span class="signifier-side">能指</span>
+      <span class="rift-gap"></span>
+      <span class="signified-side">所指</span>
+    </div>
+    <h1>能指与所指的裂隙</h1>
+    <p class="subtitle">从索绪尔到皮尔斯的符号学路径及其哲学意涵</p>
+    <p class="en-subtitle">The Rift Between Signifier and Signified: Semiotic Pathways from Saussure to Peirce and Their Philosophical Implications</p>
+  </div>
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- ===== ABSTRACT ===== -->
+<section class="abstract-band">
+  <div class="abstract-inner">
+    <div class="abstract-label">Abstract / 摘要</div>
+    <p class="abstract-text">
+      符号学作为研究意义生成与传达机制的学科，在二十世纪经历了从结构主义语言学到实用主义逻辑学的范式转移。本文以索绪尔(Ferdinand de Saussure)的二元符号模型与皮尔斯(Charles Sanders Peirce)的三元符号模型为核心线索，考察二者在符号本体论、意义生成机制和认识论立场上的根本分歧。在此基础上，本文引入巴特(Roland Barthes)的神话学理论与艾柯(Umberto Eco)的开放文本理论，论证符号意义的生成并非一次性的编码-解码过程，而是一个永远无法完全闭合的阐释螺旋。本文最终指出，能指与所指之间的裂隙并非符号系统的缺陷，而是意义得以增殖、文化得以演化的结构性前提。
+    </p>
+    <div class="keywords">
+      <strong>关键词</strong>
+      <span class="kw-tag">符号学</span>
+      <span class="kw-tag">能指/所指</span>
+      <span class="kw-tag">索绪尔</span>
+      <span class="kw-tag">皮尔斯</span>
+      <span class="kw-tag">阐释螺旋</span>
+      <span class="kw-tag">意义裂隙</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BODY ===== -->
+<div class="main-wrap">
+  <div class="body-col">
+
+    <!-- SECTION 1 -->
+    <div class="section">
+      <div class="section-num">SECTION 01</div>
+      <h2>一、引论：符号何以成为问题</h2>
+
+      <p class="no-indent">人类是符号的动物。恩斯特&middot;卡西尔(Ernst Cassirer)在《人论》中将人定义为 <span class="term">animal symbolicum</span>，这一判断的深意在于：人不是直接面对世界的，而是始终通过符号的中介来理解、组织和再造世界。语言是符号，图像是符号，仪式是符号，沉默同样是符号。问题在于，符号如何从一个物质载体跃升为意义的承担者？一个声音序列何以能够指向一个概念？一面红旗何以能够激起革命的激情？</p>
+
+      <p>这些追问构成了<span class="term">符号学</span>(semiotics/s&eacute;miologie)的核心议题。本文无意穷尽符号学的全部疆域，而是选取两条影响最为深远的理论路径作为考察对象：以索绪尔为代表的结构主义传统和以皮尔斯为代表的实用主义传统。前者从语言的内部结构出发，将符号理解为<span class="term">能指</span>(signifiant)与<span class="term-b">所指</span>(signifi&eacute;)的二元统一体；后者从逻辑推理的过程出发，将符号理解为符号载体(representamen)、对象(object)与<span class="term-g">解释项</span>(interpretant)的三元关系。</p>
+
+      <p>本文的论证将沿以下路径展开：第二节阐述索绪尔的二元模型及其内在张力；第三节转向皮尔斯的三元框架，揭示其对意义无限衍生的深刻洞见；第四节以巴特的神话学和艾柯的开放文本理论为桥梁，讨论符号意义在文化实践中的增殖机制；第五节就符号学的哲学意涵展开反思，论证<span class="term-r">"裂隙"</span>的本体论地位。</p>
+    </div>
+
+    <div class="rift-divider">
+      <div class="rd-line left"></div>
+      <div class="rd-symbol">/ &times; \</div>
+      <div class="rd-line right"></div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section">
+      <div class="section-num">SECTION 02</div>
+      <h2>二、索绪尔的二元模型：结构中的任意性</h2>
+
+      <h3>2.1 能指与所指的统一</h3>
+
+      <p class="no-indent">索绪尔在其学生整理出版的《普通语言学教程》(Cours de linguistique g&eacute;n&eacute;rale, 1916)中提出了现代符号学的奠基性框架。在索绪尔看来，语言符号不是名称与事物之间的对应关系，而是一个双面实体：一面是<span class="term">能指</span>(signifiant)，即声音意象(image acoustique)；另一面是<span class="term-b">所指</span>(signifi&eacute;)，即概念。二者如同纸的正反面，不可分割。<sup>1</sup></p>
+
+      <p>这一看似简洁的定义实际上蕴含着一个革命性的断裂：索绪尔将语言学的研究对象从"语言与外部世界的关系"转向了"语言的内部结构"。所指不是外在事物(referent)，而是心理概念。换言之，符号系统是自足的，意义产生于符号之间的差异关系，而非符号对外部实在的映射。</p>
+
+      <h3>2.2 任意性原则与差异性原则</h3>
+
+      <p class="no-indent">索绪尔为其符号理论确立了两条基本原则。第一条是<span class="term">任意性原则</span>(l'arbitraire du signe)：能指与所指之间没有任何自然的、必然的联系。汉语用"树"、英语用 tree、法语用 arbre 来指称同一类植物，这一事实本身就表明声音形式与概念之间的关联是社会约定的产物。</p>
+
+      <p>第二条原则更为激进：符号的<span class="term-b">价值</span>(valeur)不是由其自身的正面内容决定的，而是由它与系统中其他符号的差异决定的。索绪尔写道，在语言中"只有差异，没有正面的项"(dans la langue il n'y a que des diff&eacute;rences sans termes positifs)<sup>2</sup>。这意味着意义不是一个自足的实体，而是一种关系效应：概念"热"之所以有意义，不是因为它对应了某种温度的客观状态，而是因为它在语言系统中与"冷""温""凉"等概念形成了差异网络。</p>
+
+      <h3>2.3 二元模型的内在张力</h3>
+
+      <p class="no-indent">然而，索绪尔的模型包含一个尚未被充分展开的张力。一方面，他声称能指和所指是不可分割的统一体；另一方面，他又承认二者之间的关联是任意的。这就引出一个问题：如果连接是任意的，那么分离也是可能的。事实上，历史语言学中的<span class="term-r">语义漂移</span>(semantic drift)现象恰好说明，同一个能指在不同时代可以滑向不同的所指。</p>
+
+      <p>雅各布森(Roman Jakobson)后来指出，索绪尔低估了语言中象似性(iconicity)的作用，而德里达(Jacques Derrida)则更为彻底地质疑了所指的先在性，认为所谓"超验所指"(signifi&eacute; transcendantal)不过是西方形而上学的一个假设。从德里达的立场看，每一个所指同时又是另一个能指，意义因此永远处于<span class="term-r">延异</span>(diff&eacute;rance)的运动之中。<sup>3</sup></p>
+    </div>
+
+    <div class="rift-divider">
+      <div class="rd-line left"></div>
+      <div class="rd-symbol">. . .</div>
+      <div class="rd-line right"></div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="section">
+      <div class="section-num">SECTION 03</div>
+      <h2>三、皮尔斯的三元模型：符号的无限衍义</h2>
+
+      <h3>3.1 三元关系的逻辑结构</h3>
+
+      <p class="no-indent">与索绪尔几乎同时代的美国哲学家查尔斯&middot;桑德斯&middot;皮尔斯从完全不同的传统出发构建了另一种符号理论。皮尔斯是一个彻底的三元论者。他认为任何符号关系都不可还原地包含三个要素：<span class="term">符号载体</span>(representamen)、<span class="term-b">对象</span>(object)和<span class="term-g">解释项</span>(interpretant)。<sup>4</sup></p>
+
+      <p>这里的关键创新在于"解释项"概念。解释项不是一个人(即进行解释的主体)，而是符号在接收者心中激发的另一个符号。这意味着符号过程(semiosis)本质上是一个符号生成另一个符号的链式反应。当我看到一团烟(符号载体)并将其理解为"有火"(对象)时，这一理解本身就是一个新的符号(解释项)，它又可以继续激发下一个解释项(例如"应该逃离""需要报警"等)。</p>
+
+      <h3>3.2 符号的三分法：像似、指示与规约</h3>
+
+      <p class="no-indent">皮尔斯根据符号载体与对象之间的关系性质，提出了著名的三分法：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>类型</th><th>符号与对象的关系</th><th>典型实例</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="term">像似符号</span> (icon)</td><td>基于相似性</td><td>肖像画、地图、拟声词</td></tr>
+            <tr><td><span class="term-b">指示符号</span> (index)</td><td>基于因果/邻接关系</td><td>烟与火、风向标、体温计</td></tr>
+            <tr><td><span class="term-g">规约符号</span> (symbol)</td><td>基于社会约定</td><td>文字、交通信号、数学符号</td></tr>
+          </tbody>
+        </table>
+        <div class="table-caption">表 1 &ensp; 皮尔斯符号三分法</div>
+      </div>
+
+      <p>需要强调的是，这三种类型不是互斥的分类，而是分析维度。一个具体符号往往同时包含多种关系。例如，体温计既是指示符号(水银柱高度与温度之间存在因果联系)，又是像似符号(刻度的线性排列模拟了温度的连续变化)，同时也包含规约成分(摄氏度与华氏度的刻度系统是人为约定的)。</p>
+
+      <h3>3.3 无限衍义与逻辑终点</h3>
+
+      <p class="no-indent">皮尔斯符号学中最具哲学深度的概念是<span class="term-r">"无限衍义"</span>(unlimited semiosis)。由于每一个解释项本身就是一个新的符号，而每一个新符号又会产生下一个解释项，符号过程在原则上是没有终点的。这与索绪尔封闭的结构模型形成了鲜明对比。</p>
+
+      <p>然而，皮尔斯并非不加限定的相对主义者。他区分了三种解释项：即刻解释项(immediate interpretant)、动力解释项(dynamic interpretant)和终极解释项(final interpretant)。终极解释项是一个调节性理想(regulative ideal)：它是在无限的探究共同体中，经过充分的推理之后，所有合理的解释者最终会趋向一致的那个解释。<sup>5</sup>这一概念使得皮尔斯的符号学既承认意义的开放性，又避免了彻底的相对主义。</p>
+    </div>
+
+    <div class="rift-divider">
+      <div class="rd-line left"></div>
+      <div class="rd-symbol">&infin;</div>
+      <div class="rd-line right"></div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="section">
+      <div class="section-num">SECTION 04</div>
+      <h2>四、符号的文化增殖：从巴特到艾柯</h2>
+
+      <h3>4.1 巴特的神话学：二阶符号系统</h3>
+
+      <p class="no-indent">罗兰&middot;巴特在《神话学》(Mythologies, 1957)中将索绪尔的模型推向了文化批评的领域。巴特的核心贡献在于揭示了符号系统的分层运作机制：一阶符号系统(语言层)的完整符号(能指+所指)，可以被整体征用为二阶符号系统(神话层)的能指，从而承载一层新的意识形态意涵。<sup>6</sup></p>
+
+      <p>巴特的经典案例是一本法国杂志封面上的照片：一个黑人士兵正在向法国三色旗敬礼。在一阶层面，这是一个关于"一名士兵在敬礼"的照片符号。但在二阶层面，这张照片被征用为一个神话符号，其所指变成了"法兰西帝国主义的合法性"：看，连被殖民者都心甘情愿地为帝国效忠。神话的运作方式恰恰在于将历史性的、人为建构的意义<span class="term-r">自然化</span>(naturalization)，使其看起来像是天经地义的事实。</p>
+
+      <h3>4.2 艾柯的开放文本与百科全书模式</h3>
+
+      <p class="no-indent">意大利符号学家翁贝托&middot;艾柯在皮尔斯的基础上进一步发展了一种动态的文本阐释理论。在《开放的作品》(Opera aperta, 1962)和《符号学理论》(A Theory of Semiotics, 1976)中，艾柯提出了两个关键概念。</p>
+
+      <p>第一，文本的开放性。艾柯认为，每一个文本都是一部"懒惰的机器"(macchina pigra)，它有意留下空白，需要读者通过推理来填充。文本的意义不是作者预先封装好的成品，而是文本策略与读者百科全书知识之间的互动产物。</p>
+
+      <p>第二，<span class="term-g">百科全书模式</span>(encyclopedic model)。与索绪尔式的词典模式(dictionary model)不同，艾柯认为语义知识不是由有限的区别性特征组成的树状结构，而是一个开放的、网络状的百科全书。<sup>7</sup>每一个语义单元都联系着无限多的文化惯例、语境线索和互文关联。这种模式与皮尔斯的无限衍义高度呼应，同时为文化研究提供了更为精细的分析工具。</p>
+    </div>
+
+    <div class="rift-divider">
+      <div class="rd-line left"></div>
+      <div class="rd-symbol">&there4;</div>
+      <div class="rd-line right"></div>
+    </div>
+
+    <!-- SECTION 5 -->
+    <div class="section">
+      <div class="section-num">SECTION 05</div>
+      <h2>五、裂隙的本体论：符号学的哲学启示</h2>
+
+      <p class="no-indent">回到本文标题所揭示的核心意象：<span class="term-r">"能指与所指的裂隙"</span>。从索绪尔出发，我们看到的是一条被任意性原则暗中松动的缝隙；从皮尔斯出发，这条缝隙被放大为一个永远无法最终缝合的阐释空间；经由巴特，我们发现权力话语正是通过伪装这条裂隙来运作的；而艾柯则向我们展示了读者如何在裂隙中进行创造性的意义生产。</p>
+
+      <p>本文的核心论点是：这条裂隙不是符号系统的功能失调，而是意义得以可能的结构性条件。如果能指与所指之间是完全透明的、一一对应的，那么隐喻将不可能、诗歌将不可能、谎言将不可能、革命性的语言创造同样不可能。正是因为符号总是"说多了"或"说少了"，意义才能在使用中不断偏移、叠加、增殖。</p>
+
+      <div class="pullquote">
+        维特根斯坦在《哲学研究》中曾以"语言游戏"(Sprachspiel)的比喻暗示了类似的洞见：意义不在符号之内，而在符号的使用之中。但符号学进一步追问的是，使用本身何以能够创造新的意义？答案或许在于：每一次符号使用都既是对既有编码的调用，又是对编码的微小偏离。正是这些累积的偏离，构成了语言演化与文化变迁的动力。<sup>8</sup>
+      </div>
+
+      <p>在这个意义上，符号学不仅仅是一门关于符号的技术性学科，更是一种关于意义之有限性与无限性之间张力的哲学反思。它提醒我们：理解一个符号，不是找到它唯一正确的含义，而是进入一个永远不会完全收敛的阐释过程。</p>
+    </div>
+
+    <!-- SECTION 6 -->
+    <div class="section">
+      <div class="section-num">SECTION 06</div>
+      <h2>六、结语</h2>
+
+      <p class="no-indent">本文从索绪尔的二元结构模型出发，经由皮尔斯的三元过程模型，再到巴特的文化符号学和艾柯的开放阐释理论，勾勒了现代符号学的核心思想脉络。贯穿全文的论点是：能指与所指之间的裂隙是符号系统的构成性特征，而非有待克服的缺陷。正是这一裂隙赋予了人类语言以隐喻的能力、文化以演化的动力、个体以创造性阐释的自由。</p>
+
+      <p>符号学的最终启示也许是一个悖论：我们永远无法穿越符号抵达"事物本身"，但也正因如此，我们才拥有了一个比任何单一事物都更辽阔的意义世界。</p>
+    </div>
+
+  </div>
+
+  <!-- MARGIN COLUMN -->
+  <div class="margin-col">
+    <div class="margin-note" style="margin-top: 40px;">
+      <span class="mn-symbol">S</span>
+      Saussure: signifiant / signifi&eacute; 的二元对立是整个结构主义语言学的基石
+    </div>
+    <div class="margin-note" style="margin-top: 180px;">
+      <span class="mn-symbol" style="color: var(--signifier);">?</span>
+      arbitraire du signe<br>
+      任意性并不意味着个体可以随意改变符号，而是说符号的动机来自社会契约而非自然必然性
+    </div>
+    <div class="margin-note" style="margin-top: 280px;">
+      <span class="mn-symbol" style="color: var(--rift);">&ne;</span>
+      diff&eacute;rance<br>
+      德里达的新造词，同时包含 differ(差异) 和 defer(延迟) 的双重含义
+    </div>
+    <div class="margin-note" style="margin-top: 340px;">
+      <span class="mn-symbol" style="color: var(--signified);">&Delta;</span>
+      Peirce 的三元模型:<br>
+      representamen &rarr; object &rarr; interpretant<br>
+      关键：interpretant 本身又是一个新的 sign
+    </div>
+    <div class="margin-note" style="margin-top: 260px;">
+      <span class="mn-symbol" style="color: var(--interpretant);">&infin;</span>
+      unlimited semiosis:<br>
+      每一次理解都是一次新的符号生成，意义因此永远处于生长之中
+    </div>
+    <div class="margin-note" style="margin-top: 280px;">
+      <span class="mn-symbol" style="color: var(--rift);">M</span>
+      Barthes: myth 不是虚假，而是一种将历史偶然性伪装成自然必然性的符号操作
+    </div>
+    <div class="margin-note" style="margin-top: 300px;">
+      <span class="mn-symbol">&there4;</span>
+      核心论点：裂隙不是 bug，而是 feature
+    </div>
+  </div>
+</div>
+
+<!-- ===== NOTES ===== -->
+<section class="notes-section">
+  <h2>注 释</h2>
+  <p class="note-entry"><sup>1</sup> Ferdinand de Saussure, <em>Cours de linguistique g&eacute;n&eacute;rale</em>, &eacute;d. Charles Bally et Albert Sechehaye (Paris: Payot, 1916), pp. 97-100.</p>
+  <p class="note-entry"><sup>2</sup> Ibid., p. 166.</p>
+  <p class="note-entry"><sup>3</sup> Jacques Derrida, <em>De la grammatologie</em> (Paris: &Eacute;ditions de Minuit, 1967), pp. 27-73.</p>
+  <p class="note-entry"><sup>4</sup> Charles S. Peirce, <em>Collected Papers</em>, vol. 2, eds. Charles Hartshorne and Paul Weiss (Cambridge, MA: Harvard University Press, 1932), &sect;2.228.</p>
+  <p class="note-entry"><sup>5</sup> Ibid., vol. 5, &sect;5.491.</p>
+  <p class="note-entry"><sup>6</sup> Roland Barthes, <em>Mythologies</em> (Paris: &Eacute;ditions du Seuil, 1957), pp. 193-247.</p>
+  <p class="note-entry"><sup>7</sup> Umberto Eco, <em>Semiotics and the Philosophy of Language</em> (Bloomington: Indiana University Press, 1984), pp. 46-86.</p>
+  <p class="note-entry"><sup>8</sup> Ludwig Wittgenstein, <em>Philosophische Untersuchungen / Philosophical Investigations</em>, trans. G.E.M. Anscombe (Oxford: Blackwell, 1953), &sect;&sect;23, 43.</p>
+
+  <h2 style="margin-top: 48px;">参考文献</h2>
+  <p class="ref-entry">Barthes, Roland. <em>Mythologies</em>. Paris: &Eacute;ditions du Seuil, 1957.</p>
+  <p class="ref-entry">Barthes, Roland. <em>&Eacute;l&eacute;ments de s&eacute;miologie</em>. Paris: Denoel/Gonthier, 1964.</p>
+  <p class="ref-entry">Cassirer, Ernst. <em>An Essay on Man: An Introduction to a Philosophy of Human Culture</em>. New Haven: Yale University Press, 1944.</p>
+  <p class="ref-entry">Derrida, Jacques. <em>De la grammatologie</em>. Paris: &Eacute;ditions de Minuit, 1967.</p>
+  <p class="ref-entry">Eco, Umberto. <em>A Theory of Semiotics</em>. Bloomington: Indiana University Press, 1976.</p>
+  <p class="ref-entry">Eco, Umberto. <em>Semiotics and the Philosophy of Language</em>. Bloomington: Indiana University Press, 1984.</p>
+  <p class="ref-entry">Eco, Umberto. <em>The Limits of Interpretation</em>. Bloomington: Indiana University Press, 1990.</p>
+  <p class="ref-entry">Jakobson, Roman. "Quest for the Essence of Language." <em>Diogenes</em> 13, no. 51 (1965): 21-37.</p>
+  <p class="ref-entry">Peirce, Charles S. <em>Collected Papers of Charles Sanders Peirce</em>. 8 vols. Edited by Charles Hartshorne, Paul Weiss, and Arthur W. Burks. Cambridge, MA: Harvard University Press, 1931-1958.</p>
+  <p class="ref-entry">Saussure, Ferdinand de. <em>Cours de linguistique g&eacute;n&eacute;rale</em>. &Eacute;dit&eacute; par Charles Bally et Albert Sechehaye. Paris: Payot, 1916.</p>
+  <p class="ref-entry">Wittgenstein, Ludwig. <em>Philosophische Untersuchungen / Philosophical Investigations</em>. Translated by G.E.M. Anscombe. Oxford: Blackwell, 1953.</p>
+  <p class="ref-entry">赵毅衡.《符号学原理与推演》. 南京: 南京大学出版社, 2011.</p>
+  <p class="ref-entry">丁尔苏.《语言学概论》. 北京: 外语教学与研究出版社, 2013.</p>
+</section>
+
+<!-- ===== COLOPHON ===== -->
+<div class="colophon">
+  <div class="end-symbol">&there4;</div>
+  <div class="end-text">END / 完</div>
+</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.section').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
